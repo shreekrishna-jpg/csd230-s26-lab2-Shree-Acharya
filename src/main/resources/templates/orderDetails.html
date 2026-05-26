@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Order Confirmation</title></head>
+<body>
+<h1>Order Confirmed! 🎉</h1>
+<p>Order ID: <strong th:text="${order.id}"></strong></p>
+<p>Date: <strong th:text="${order.orderDate}"></strong></p>
+<p>Total: <strong th:text="${'$' + order.totalAmount}"></strong></p>
+
+<h2>Items Purchased:</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Item</th>
+        <th>Type</th>
+        <th>Price</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${order.products}">
+        <td>
+            <span th:if="${product instanceof T(csd230.s26.lab1.entities.PublicationEntity)}"
+                  th:text="${product.title}"></span>
+            <span th:if="${product instanceof T(csd230.s26.lab1.entities.TicketEntity)}"
+                  th:text="${product.description}"></span>
+        </td>
+        <td th:text="${product.productType}"></td>
+        <td th:text="${'$' + product.price}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<br/>
+<a th:href="@{/books}">Continue Shopping</a>
+</body>
+</html>
